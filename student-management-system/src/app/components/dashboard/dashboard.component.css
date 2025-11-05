@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #000, #FFD700);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  padding: 2rem;
+}
+
+.dashboard-container {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #FFD700;
+  margin-bottom: 2rem;
+}

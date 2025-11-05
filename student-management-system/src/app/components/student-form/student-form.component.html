@@ -1,0 +1,44 @@
+<div class="container mt-4">
+  <h3>{{ editMode ? 'Edit Student' : 'Add Student' }}</h3>
+  <form [formGroup]="studentForm" (ngSubmit)="submit()">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input class="form-control" formControlName="name" />
+      <div *ngIf="studentForm.get('name')?.invalid && studentForm.get('name')?.touched" class="text-danger">
+        Name is required (min 2 characters).
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Course</label>
+      <input class="form-control" formControlName="course" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Score</label>
+      <input type="number" class="form-control" formControlName="score" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" formControlName="status">
+        <option>Active</option>
+        <option>Inactive</option>
+        <option>Alumni</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" formControlName="email" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Phone</label>
+      <input class="form-control" formControlName="phone" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">{{ editMode ? 'Update' : 'Add' }}</button>
+    <a class="btn btn-secondary ms-2" [routerLink]="['/students']">Cancel</a>
+  </form>
+</div>

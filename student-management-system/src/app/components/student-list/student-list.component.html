@@ -1,0 +1,46 @@
+<h2>Student List Component Loaded!</h2>
+<!-- <pre>{{ students | json }}</pre> -->
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Students</h3>
+     <!-- <a routerLink="/student/add" class="btn btn-success">Add Student</a>  -->
+      <button class="btn btn-primary" routerLink="/student-form">Add Student</button> 
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <input type="text" class="form-control" placeholder="Search by name or course" [(ngModel)]="q" (ngModelChange)="applyFilters()">
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <option value="">All statuses</option>
+        <option>Active</option>
+        <option>Inactive</option>
+        <option>Alumni</option>
+      </select>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>#</th><th>Name</th><th>Course</th><th>Score</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of filtered | paginate: { itemsPerPage: pageSize, currentPage: p }; let i = index">
+        <td>{{ (p-1)*pageSize + i + 1 }}</td>
+        <td><a [routerLink]="['/student', s.id]">{{ s.name }}</a></td>
+        <td>{{ s.course }}</td>
+        <td>{{ s.score }}</td>
+        <td><span class="badge" [ngClass]="{'bg-success': s.status==='Active', 'bg-secondary': s.status==='Inactive'}">{{ s.status }}</span></td>
+        <td>
+          <a [routerLink]="['/students/edit', s.id]" class="btn btn-sm btn-primary me-1">Edit</a>
+          <button (click)="deleteStudent(s.id)" class="btn btn-sm btn-danger">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <pagination-controls (pageChange)="p = $event"></pagination-controls>
+</div>

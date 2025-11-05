@@ -1,0 +1,35 @@
+
+<div class="container mt-4">
+  <h3>Dashboard</h3>
+  <div class="row mt-3">
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Total Students</h5>
+        <h2>{{ total }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Active</h5>
+        <h2>{{ active }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Inactive</h5>
+        <h2>{{ inactive }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <h5>Avg Score</h5>
+        <h2>{{ avgScore }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a routerLink="/students" class="btn btn-outline-primary">Manage Students</a>
+    <a routerLink="/student/add" class="btn btn-outline-success ms-2">Add Student</a>
+  </div>
+</div>

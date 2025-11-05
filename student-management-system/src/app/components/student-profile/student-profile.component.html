@@ -1,0 +1,11 @@
+<div class="container mt-4" *ngIf="student">
+  <h3>{{ student.name }}</h3>
+  <p><strong>Course:</strong> {{ student.course }}</p>
+  <p><strong>Score:</strong> {{ student.score }}</p>
+  <p><strong>Status:</strong> {{ student.status }}</p>
+  <p *ngIf="student.email"><strong>Email:</strong> {{ student.email }}</p>
+  <p *ngIf="student.phone"><strong>Phone:</strong> {{ student.phone }}</p>
+
+  <a [routerLink]="['/student/edit', student.id]" class="btn btn-primary">Edit</a>
+  <a routerLink="/students" class="btn btn-secondary ms-2">Back</a>
+</div>
