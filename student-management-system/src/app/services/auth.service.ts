@@ -23,6 +23,7 @@ export class AuthService {
 
   isAdmin(): boolean {
     const u = this.getUser();
-    return u && u.role === 'Admin';
+    // return u && u.role === 'Admin';
+    return localStorage.getItem('role') === 'admin';
   }
 }

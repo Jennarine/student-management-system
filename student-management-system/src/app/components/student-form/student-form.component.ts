@@ -50,16 +50,28 @@ export class StudentFormComponent implements OnInit {
       this.studentForm.markAllAsTouched();
       return;
     }
-    const data: Student = this.studentForm.value;
-    if (this.editMode && this.studentId) {
-      this.studentService.updateStudent(this.studentId, data).subscribe(() => {
-        Swal.fire('Updated', 'Student updated successfully', 'success');
-        this.router.navigate(['/students']);
-      });
-    } else {
-      this.studentService.addStudent(data).subscribe(() => {
-        Swal.fire('Saved', 'Student added successfully', 'success');
-        this.router.navigate(['/students']);
+    // const data: Student = this.studentForm.value;
+    // if (this.editMode && this.studentId) {
+    //   this.studentService.updateStudent(this.studentId, data).subscribe(() => {
+    //     Swal.fire('Updated', 'Student updated successfully', 'success');
+    //     this.router.navigate(['/students']);
+    //   });
+    // } else {
+    //   this.studentService.addStudent(data).subscribe(() => {
+    //     Swal.fire('Saved', 'Student added successfully', 'success');
+    //     this.router.navigate(['/students']);
+    const data = this.studentForm.value;
+
+  if (this.editMode) {
+    this.studentService.updateStudent(this.studentId!, data).subscribe(() => {
+      Swal.fire('Updated', 'Student updated successfully', 'success');
+      this.router.navigate(['/students']);
+    });
+  } else {
+    this.studentService.addStudent(data).subscribe(() => {
+      Swal.fire('Saved', 'Student added successfully', 'success');
+      this.router.navigate(['/students']);
+
       });
   }
 }

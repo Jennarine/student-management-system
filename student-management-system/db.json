@@ -10,26 +10,40 @@
       "id": "1"
     },
     {
-      "id": "2",
       "name": "Ayo",
-      "class": "SS1",
-      "age": 15
-    },
-    {
-      "id": "3",
-      "name": "Harrison",
-      "class": "SS3",
-      "age": 17
-    },
-    {
-      "id": "52b2",
-      "name": "Denzel",
-      "course": "MLS",
-      "score": 60,
-      "status": "Active",
+      "course": "Web development",
+      "score": 20,
+      "status": "Alumni",
       "email": "",
       "phone": "",
-      "createdAt": "2025-11-05T17:47:16.684Z"
+      "id": "2"
+    },
+    {
+      "name": "Harrison",
+      "course": "Mass Communication",
+      "score": 35,
+      "status": "Active",
+      "email": "jenniferufouma@gmail.com",
+      "phone": "07062878872",
+      "id": "3"
+    },
+    {
+      "name": "Jennifer",
+      "course": "Mass Communication",
+      "score": 0,
+      "status": "Active",
+      "email": "jenniferufouma@gmail.com",
+      "phone": "07062878872",
+      "id": "7896"
+    },
+    {
+      "name": "Jade",
+      "course": "Taxation",
+      "score": 10,
+      "status": "Active",
+      "email": "",
+      "phone": "08075646764",
+      "id": "9662"
     }
   ]
 }

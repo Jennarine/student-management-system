@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Student } from '../../models/student.model';
 import { StudentService } from '../../services/student.service';
 import Swal from 'sweetalert2/dist/sweetalert2.all.js';
+import { ActivatedRoute } from '@angular/router';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-student-list',
@@ -16,11 +18,19 @@ export class StudentListComponent implements OnInit {
   p = 1; // page number for ngx-pagination
   pageSize = 5;
 
-  constructor(private studentService: StudentService) {}
+  constructor(private studentService: StudentService, 
+    private route: ActivatedRoute,
+  public auth: AuthService) {}
 
+  // ngOnInit(): void {
+  //   this.load();
+  // }
   ngOnInit(): void {
+  this.route.paramMap.subscribe(() => {
     this.load();
-  }
+    
+  });
+}
 
   load() {
     this.studentService.getStudents().subscribe(list => {
@@ -40,15 +50,26 @@ export class StudentListComponent implements OnInit {
   // }
 
   applyFilters() {
+  // this.filtered = this.students.filter(s => {
+  //   const name = s.name?.toLowerCase() || '';
+  //   const course = s.course?.toLowerCase() || '';
+  //   const query = this.q?.toLowerCase() || '';
+  //   const matchesQuery = this.q
+  //     ? (name.includes(query) || course.includes(query))
+  //     : true;
+  //   const matchesStatus = this.statusFilter ? s.status === this.statusFilter : true;
+  //   return matchesQuery && matchesStatus;
+  const q = this.q.toLowerCase();
+
   this.filtered = this.students.filter(s => {
-    const name = s.name?.toLowerCase() || '';
-    const course = s.course?.toLowerCase() || '';
-    const query = this.q?.toLowerCase() || '';
-    const matchesQuery = this.q
-      ? (name.includes(query) || course.includes(query))
-      : true;
-    const matchesStatus = this.statusFilter ? s.status === this.statusFilter : true;
-    return matchesQuery && matchesStatus;
+    const matchesQ =
+      !q || s.name?.toLowerCase().includes(q) || s.course?.toLowerCase().includes(q);
+
+    const matchesStatus =
+      !this.statusFilter || s.status === this.statusFilter;
+
+    return matchesQ && matchesStatus;
+
   });
   this.p = 1;
 }

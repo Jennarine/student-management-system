@@ -7,5 +7,6 @@
   <p *ngIf="student.phone"><strong>Phone:</strong> {{ student.phone }}</p>
 
   <a [routerLink]="['/student/edit', student.id]" class="btn btn-primary">Edit</a>
-  <a routerLink="/students" class="btn btn-secondary ms-2">Back</a>
+  <!-- <a routerLink="/students" class="btn btn-secondary ms-2">Back</a> -->
+   <button class="btn btn-secondary ms-2" routerLink="/students">Back</button>
 </div>
